@@ -1,12 +1,6 @@
-// Lab L3 · registration form.
-//
-// Event flow you will build (Steps 3–5):
-//   onPressed → _register() → validate() → every validator
-//     invalid: red messages under the fields
-//     valid:   setState(_count++), SnackBar 'Registered: <name> (<id>)', clear
 import 'package:flutter/material.dart';
 
-// TODO(Step 4): import 'validators.dart';
+import 'validators.dart';
 
 void main() => runApp(const RegisterApp());
 
@@ -27,32 +21,73 @@ class RegisterPage extends StatefulWidget {
 }
 
 class _RegisterPageState extends State<RegisterPage> {
-  // TODO(Step 3): add the fields
-  //   final _formKey = GlobalKey<FormState>();
-  //   four TextEditingControllers: _name, _id, _email, _year
-  //   int _count = 0;
-  // and a dispose() that disposes the four controllers, then super.dispose().
+  final _formKey = GlobalKey<FormState>();
+  final _name = TextEditingController();
+  final _id = TextEditingController();
+  final _email = TextEditingController();
+  final _year = TextEditingController();
+  int _count = 0;
 
-  // TODO(Step 5): write _register():
-  //   1. if (!_formKey.currentState!.validate()) return;
-  //   2. read name and id with .text.trim()
-  //   3. setState(() => _count++);
-  //   4. show SnackBar(content: Text('Registered: $name ($id)'))
-  //   5. clear the four controllers
-  // Then delete the `skip:` in test/register_page_test.dart.
+  @override
+  void dispose() {
+    for (final c in [_name, _id, _email, _year]) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  void _register() {
+    if (!_formKey.currentState!.validate()) return;
+    final name = _name.text.trim();
+    final id = _id.text.trim();
+    setState(() => _count++);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Registered: $name ($id)')),
+    );
+    for (final c in [_name, _id, _email, _year]) {
+      c.clear();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    // TODO(Step 3): Change the title to 'Lab L3 · ' + your student ID.
-    // TODO(Step 4): body: Form(key: _formKey) > ListView(padding 16):
-    //   four TextFormField (controller, InputDecoration(labelText: …),
-    //   validator: validate…) with the labels Name, Student ID, Email, Year,
-    //   SizedBox(16), FilledButton 'Register' (onPressed: () {} for now),
-    //   SizedBox(16), Text('Registered: $_count')
-    // (add the import of validators.dart at the top first.)
     return Scaffold(
-      appBar: AppBar(title: const Text('Lab L3 · [ID]')),
-      body: const Center(child: Text('TODO: Steps 3–5')),
+      appBar: AppBar(title: const Text('Lab L3 \u00B7 67117655')),
+      body: Form(
+        key: _formKey,
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            TextFormField(
+              controller: _name,
+              decoration: const InputDecoration(labelText: 'Name'),
+              validator: validateName,
+            ),
+            TextFormField(
+              controller: _id,
+              decoration: const InputDecoration(labelText: 'Student ID'),
+              validator: validateStudentId,
+            ),
+            TextFormField(
+              controller: _email,
+              decoration: const InputDecoration(labelText: 'Email'),
+              validator: validateEmail,
+            ),
+            TextFormField(
+              controller: _year,
+              decoration: const InputDecoration(labelText: 'Year'),
+              validator: validateYear,
+            ),
+            const SizedBox(height: 16),
+            FilledButton(
+              onPressed: _register,
+              child: const Text('Register'),
+            ),
+            const SizedBox(height: 16),
+            Text('Registered: $_count'),
+          ],
+        ),
+      ),
     );
   }
 }

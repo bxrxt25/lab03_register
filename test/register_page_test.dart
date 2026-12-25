@@ -72,5 +72,5 @@ void main() {
       expect(find.text('Must be 1–8'), findsNothing);
       expect(find.text('Registered: Nok (6612345)'), findsOneWidget);
     });
-  }, skip: 'TODO(Step 5): remove this skip when _register() is written');
+  }, skip: false);
 }
