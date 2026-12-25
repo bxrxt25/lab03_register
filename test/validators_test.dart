@@ -30,7 +30,7 @@ void main() {
       expect(validateStudentId('6612345'), isNull);
       expect(validateStudentId('6612345678'), isNull);
     });
-  }, skip: 'TODO(Step 1): remove this skip when validateName and validateStudentId are written');
+  }, skip: false);
 
   group('validateEmail and validateYear (Step 2)', () {
     test('AC4: e-mail needs text@text.text', () {
@@ -53,5 +53,5 @@ void main() {
       expect(validateYear('1'), isNull);
       expect(validateYear(' 8 '), isNull);
     });
-  }, skip: 'TODO(Step 2): remove this skip when validateEmail and validateYear are written');
+  }, skip: false);
 }
